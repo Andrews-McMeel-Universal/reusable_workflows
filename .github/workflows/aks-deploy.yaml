@@ -582,7 +582,7 @@ jobs:
                   Write-Output "Using provided ingress whitelist for $($item.name)"
                   $ingressWhitelist = $env:ingressWhitelist
               }
-              elseif ($item.privateIngress -eq $true -or $item.name -match "admin") {
+              elseif ($item.privateIngress -eq $true -or ($item.name -match "admin" -and $item.privateIngress -ne $false)) {
                   Write-Output "Private ingress is enabled, setting ingress whitelist to service whitelist for $($item.name)"
                   if ($env:adminIngressWhitelist -ne "") {
                       $ingressWhitelist = $env:adminIngressWhitelist
