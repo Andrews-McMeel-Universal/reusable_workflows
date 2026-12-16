@@ -567,7 +567,16 @@ jobs:
                       $allIPsValid = $true
                   }
               }
-              if (($env:ingressWhitelist -eq "service") -or ($appConfigWhitelist -match "207.67.20.239,40.86.103.124,40.77.105.170")) {
+              if ($item.privateIngress -eq $true -and ($item.name -match "admin" -and $item.privateIngress -ne $false)) {
+                  Write-Output "Private ingress is enabled, setting ingress whitelist to service whitelist for $($item.name)"
+                  if ($env:adminIngressWhitelist -ne "") {
+                      $ingressWhitelist = $env:adminIngressWhitelist
+                  }
+                  else {
+                      $ingressWhitelist = $env:serviceIngressWhitelist
+                  }
+              }
+              elseif (($env:ingressWhitelist -eq "service") -or ($appConfigWhitelist -match "207.67.20.239,40.86.103.124,40.77.105.170")) {
                   # Use service whitelist
                   Write-Output "Overriding ingress whitelist with service whitelist for $($item.name)"
                   $ingressWhitelist = $env:serviceIngressWhitelist
@@ -581,15 +590,6 @@ jobs:
                   # Use provided whitelist
                   Write-Output "Using provided ingress whitelist for $($item.name)"
                   $ingressWhitelist = $env:ingressWhitelist
-              }
-              elseif ($item.privateIngress -eq $true -and ($item.name -match "admin" -and $item.privateIngress -ne $false)) {
-                  Write-Output "Private ingress is enabled, setting ingress whitelist to service whitelist for $($item.name)"
-                  if ($env:adminIngressWhitelist -ne "") {
-                      $ingressWhitelist = $env:adminIngressWhitelist
-                  }
-                  else {
-                      $ingressWhitelist = $env:serviceIngressWhitelist
-                  }
               }
               else {
                   Write-Output "Defaulting to 0.0.0.0/0 ingress whitelist for $($item.name)"
