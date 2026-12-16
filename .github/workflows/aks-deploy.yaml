@@ -567,7 +567,7 @@ jobs:
                       $allIPsValid = $true
                   }
               }
-              if ($item.privateIngress -eq $true -and ($item.name -match "admin" -and $item.privateIngress -ne $false)) {
+              if ($item.privateIngress -eq $true -or ($item.name -match "admin" -and $item.privateIngress -ne $false)) {
                   Write-Output "Private ingress is enabled, setting ingress whitelist to service whitelist for $($item.name)"
                   if ($env:adminIngressWhitelist -ne "") {
                       $ingressWhitelist = $env:adminIngressWhitelist
